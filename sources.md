@@ -10,7 +10,7 @@ instead and keep `FEEDS` in `scripts/feed_window.py` in step with your Tier 2.
    a story first; it does not settle a vulnerability fact.
 2. **Exploitation claims name their source.** "Exploited in the wild per <vendor/researcher>" unless
    Tier 1 (KEV, a CERT advisory) says so. A single security company's telemetry is one source.
-3. **A claim found at only one Tier 2/3 outlet is labelled** "Single-source, unconfirmed." in the item
+3. **A claim found at only one Tier 2/3 outlet is labelled** "One source only; unconfirmed." in the item
    text itself.
 4. **Search results and AI search summaries are leads, not sources.** Open and read the page at a real
    outlet before using it.
@@ -25,7 +25,7 @@ instead and keep `FEEDS` in `scripts/feed_window.py` in step with your Tier 2.
 | NVD (National Vulnerability Database) | https://nvd.nist.gov/ (API: `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<CVE>`, read with `scripts/cve_facts.py`) |
 | The vendor's own security advisory | the vendor's advisory page or PSIRT |
 | CISA advisories (incl. joint advisories with NSA/FBI and partners) | https://www.cisa.gov/cybersecurity-advisories/all.xml |
-| Your national or state CERT / cyber centre: their **public** advisories only | e.g. NCSC (UK), CCCS (Canada), ACSC (Australia). Products sent to members by email or portal are not public (hard rule 1). |
+| Your national or state CERT / cyber center: their **public** advisories only | e.g. NCSC (UK), CCCS (Canada), ACSC (Australia). Products sent to members by email or portal are not public (hard rule 1). |
 
 ## Tier 2: trusted cyber press (the feeds `feed_window.py` reads)
 
@@ -39,11 +39,11 @@ instead and keep `FEEDS` in `scripts/feed_window.py` in step with your Tier 2.
 | The Record (Recorded Future News) | https://therecord.media/feed |
 | Ars Technica Security | https://arstechnica.com/security/feed/ |
 
-Several of these serve an empty "soft-blocked" feed to bare user agents; `feed_window.py` sends a full
+Several of these serve an empty "soft blocked" feed to bare user agents; `feed_window.py` sends a full
 browser User-Agent for that reason. Feeds only hold their newest items (often one to a few days for
 the busy outlets), so older windows need the outlet's archive pages or a search.
 
-## Tier 3: general media (corroboration and real-world impact)
+## Tier 3: general media (corroboration and real world impact)
 
 Reuters, AP, BBC and national newspapers. Use them to corroborate major stories, catch incidents that
 reach general news before trade press, and gauge impact (outages, victim statements, government response).
