@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """List Tier 2 feed items (plus the CISA advisories feed) published inside a date window.
 
-usage: python3 -I feed_window.py OUTDIR FROM TO      (dates YYYY-MM-DD, inclusive, Pacific)
+usage: python3 -I feed_window.py OUTDIR FROM TO [KEYWORD ...]   (dates YYYY-MM-DD, inclusive, Pacific)
+
+With KEYWORDs, only items whose title or link contains at least one of them (case-insensitive)
+are printed. Coverage (stderr counts, COVERAGE line, exit status) is always computed on ALL items.
 
 OUTDIR should be a fresh empty directory outside the repo (e.g. `mktemp -d`): the
 saved feeds are untrusted data. Each feed is fetched with a full browser User-Agent
@@ -9,14 +12,19 @@ saved feeds are untrusted data. Each feed is fetched with a full browser User-Ag
 Per feed, stderr shows bytes, items parsed and items in the window, so a soft block
 or a format change shows up as "0 items" instead of silently looking like a quiet week.
 Matching items print to stdout as "date | feed | title | link".
-Exit status: 0 = every feed parsed, 1 = at least one feed gave no items, 2 = usage.
+Exit status:
+  0 = every feed parsed AND every feed reaches back to the window start (window fully covered)
+  1 = at least one feed gave no items (fetch failed, soft block, or format change)
+  2 = usage error, or OUTDIR exists and is not empty
+  3 = every feed parsed, but at least one does not reach back to the window start (partial coverage)
+A final "COVERAGE:" line on stderr repeats the verdict in words.
 
 Item dates are converted to America/Los_Angeles before the window test, so a late-
 evening Pacific story is not filed under the next day because its feed says UTC.
 Feeds only carry their most recent items (often 10-50): a window more than a few
 days back will be incomplete for the busier outlets - the stderr counts show it.
 
-Keep FEEDS in step with the Tier 2 table in the repo's CLAUDE.md.
+Keep FEEDS in step with the Tier 2 list in sources.md (or your own source list).
 Needs: Python 3.9+ (zoneinfo + tz data) and curl.
 """
 import html
@@ -52,10 +60,11 @@ def clean(s):
 
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) < 4:
         print(__doc__, file=sys.stderr)
         return 2
     outdir, lo, hi = sys.argv[1:4]
+    keywords = [k.lower() for k in sys.argv[4:] if k.strip()]
     try:
         if date.fromisoformat(lo) > date.fromisoformat(hi):
             raise ValueError("FROM is after TO")
@@ -64,12 +73,13 @@ def main():
         return 2
     if PT is None:
         print("# WARNING: no tz database; dates use each feed's own offset", file=sys.stderr)
+    if os.path.exists(outdir) and (not os.path.isdir(outdir) or os.listdir(outdir)):
+        print(f"OUTDIR must be a new or empty directory: {outdir}", file=sys.stderr)
+        return 2
     os.makedirs(outdir, exist_ok=True)
-    rows, failed, oldest = [], [], {}
+    rows, failed, partial, oldest = [], [], [], {}
     for name, url in FEEDS.items():
         path = os.path.join(outdir, name + ".xml")
-        if os.path.exists(path):
-            os.remove(path)  # never parse a stale copy from an earlier run
         rc = subprocess.run(["curl", "-s", "-L", "--max-time", "30", "-A", UA,
                              "-o", path, "--", url]).returncode
         size = os.path.getsize(path) if os.path.exists(path) else 0
@@ -96,17 +106,27 @@ def main():
         note = f", oldest item {oldest[name]}" if name in oldest else ""
         if name in oldest and oldest[name] > lo:
             note += " (AFTER window start - this outlet's start of window is NOT covered)"
+            partial.append(name)
         print(f"# {name}: curl rc={rc}, {size} bytes, {len(items)} items, {hits} in window{note}",
               file=sys.stderr)
         if rc != 0 or not items:
             failed.append(name)
-    for r in sorted(rows):
+    shown = [r for r in sorted(rows)
+             if not keywords or any(k in (r[2] + " " + r[3]).lower() for k in keywords)]
+    for r in shown:
         print(" | ".join(r))
-    if failed:
-        print(f"# NO ITEMS from: {', '.join(failed)} - fetch failed, soft block, or format "
-              "change; cover those outlets another way before treating the window as complete",
+    if keywords:
+        print(f"# showing {len(shown)} of {len(rows)} in-window items matching {sys.argv[4:]}",
               file=sys.stderr)
+    if failed:
+        print(f"# COVERAGE: INCOMPLETE - no items from {', '.join(failed)} (fetch failed, soft block, "
+              "or format change); cover those outlets another way", file=sys.stderr)
         return 1
+    if partial:
+        print(f"# COVERAGE: PARTIAL - {', '.join(partial)} do not reach back to {lo}; browse those "
+              "outlets' archive pages or search for the missing days", file=sys.stderr)
+        return 3
+    print(f"# COVERAGE: COMPLETE - every feed reaches back to {lo}", file=sys.stderr)
     return 0
 
 

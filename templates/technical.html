@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<!-- research-handoff technical template. Self-contained: no external requests. Replace every
+     UPPERCASE placeholder, delete sections that do not apply, keep the order. Images go in
+     _images/ beside the page and are linked relatively. Light-only on purpose (prints well). -->
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --panel:#f5f7fa;
+          --accent:#1f5f99; --warn-bg:#fff6e0; --warn-line:#d79a00; --crit:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  .rh-wrap { max-width:880px; margin:0 auto; padding:28px 16px 64px; }
+  .rh-hero { border-bottom:3px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+  .rh-eyebrow { color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:13px; margin:0; }
+  h1 { font-size:30px; line-height:1.2; margin:6px 0 10px; }
+  .rh-dek { font-size:18px; color:var(--muted); margin:0 0 12px; }
+  .rh-meta { font-size:14px; color:var(--muted); margin:0; }
+  .rh-meta b { color:var(--ink); }
+  .rh-sec { margin:28px 0; }
+  h2 { font-size:21px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .rh-tldr { background:var(--panel); border-left:4px solid var(--crit); padding:12px 16px; }
+  .rh-tldr ol { margin:6px 0 0 20px; padding:0; }
+  .rh-note { background:var(--warn-bg); border-left:4px solid var(--warn-line); padding:10px 14px; font-size:15px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:8px 0; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  code { background:var(--panel); padding:1px 4px; border-radius:3px; font-size:14px; }
+  pre { background:var(--panel); padding:10px 12px; overflow-x:auto; font-size:14px; }
+  a { color:var(--accent); }
+  .rh-src { font-size:14px; color:var(--muted); }
+  .rh-label { font-size:13px; font-weight:700; color:var(--warn-line); }
+  @media (max-width:600px) { h1 { font-size:24px; } table { font-size:14px; } }
+</style>
+</head>
+<body>
+<main class="rh-wrap">
+
+<header class="rh-hero">
+  <p class="rh-eyebrow">EYEBROW (e.g. Threat handoff)</p>
+  <h1>TITLE</h1>
+  <p class="rh-dek">ONE-PARAGRAPH SUMMARY: what happened, who is affected, what to do.</p>
+  <p class="rh-meta"><b>Covers:</b> YYYY-MM-DD to YYYY-MM-DD · <b>Last updated:</b> YYYY-MM-DD · <b>Audience:</b> READER</p>
+</header>
+
+<section class="rh-sec" id="tldr">
+  <h2>TL;DR: what to do today</h2>
+  <div class="rh-tldr"><ol>
+    <li>ACTION, with the version or setting that fixes it.</li>
+  </ol></div>
+</section>
+
+<section class="rh-sec" id="findings">
+  <h2>Findings</h2>
+  <p>FINDING, then the evidence and its source. Label single-source items:
+     <span class="rh-label">Single-source, unconfirmed.</span></p>
+</section>
+
+<section class="rh-sec" id="exposure">
+  <h2>Affected versions and exposure</h2>
+  <table>
+    <tr><th>Product</th><th>Affected</th><th>Fixed in</th><th>Source (Tier 1)</th></tr>
+    <tr><td>PRODUCT</td><td>VERSIONS</td><td>VERSION</td><td><a href="https://example.com/">ADVISORY</a></td></tr>
+  </table>
+</section>
+
+<section class="rh-sec" id="actions">
+  <h2>Actions</h2>
+  <table>
+    <tr><th>Action</th><th>Owner</th><th>Deadline</th></tr>
+    <tr><td>ACTION</td><td>ROLE</td><td>DATE (cite the directive or advisory that sets it, or label it "Recommended")</td></tr>
+  </table>
+</section>
+
+<section class="rh-sec" id="detection">
+  <h2>Detection and hunting</h2>
+  <p>WHAT TO LOOK FOR, where, and whose indicators they are.</p>
+</section>
+
+<section class="rh-sec" id="open">
+  <h2>Open questions</h2>
+  <ul><li>WHAT IS STILL UNKNOWN, and what would settle it.</li></ul>
+</section>
+
+<section class="rh-sec" id="sources">
+  <h2>Sources</h2>
+  <ul class="rh-src"><li><a href="https://example.com/">SOURCE TITLE</a>, OUTLET, YYYY-MM-DD</li></ul>
+  <p class="rh-note"><b>About this page:</b> covers YYYY-MM-DD to YYYY-MM-DD. WHAT WAS LEFT OUT AND WHY.</p>
+</section>
+
+</main>
+</body>
+</html>
